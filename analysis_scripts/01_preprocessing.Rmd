@@ -58,8 +58,8 @@ d_multivariate <- bind_rows(
     MotherValence_s = scale(MotherValence)[,1],
     MotherArousal_s = scale(MotherArousal)[,1]) %>%
   ungroup() %>%
-  group_by(CoupleID, StudyDay) %>%
-  arrange(CoupleID, time) %>%
+  group_by(CoupleID, Leave, StudyDay) %>%
+  arrange(CoupleID, Leave, time) %>%
     mutate(
       across(
         c(MotherArousal_s, MotherValence_s, 
